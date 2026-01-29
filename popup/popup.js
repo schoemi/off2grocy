@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         importBtn.disabled = true;
         importBtn.textContent = "Läuft...";
-        setStatus("Sende Daten an Grocy...", "blue");
+        setStatus("Sende Daten an Grocy..."); // Default uses grey (#666)
 
         chrome.runtime.sendMessage(
             { 

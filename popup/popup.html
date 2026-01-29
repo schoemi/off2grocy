@@ -4,32 +4,165 @@
     <meta charset="UTF-8">
     <title>OFF to Grocy</title>
     <style>
-        body { width: 300px; padding: 10px; font-family: sans-serif; }
-        button { width: 100%; margin-top: 10px; padding: 8px; cursor: pointer; }
-        .status { margin-top: 10px; font-size: 12px; color: #666; }
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --secondary-text: #666666;
+            --border-color: #dadce0;
+            --primary-color: #1a73e8;
+            --primary-hover: #1557b0;
+            --button-text: #ffffff;
+            --secondary-btn-bg: #ffffff;
+            --secondary-btn-hover: #f1f3f4;
+            --secondary-btn-text: #1a73e8;
+            --card-bg: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #202124;
+                --text-color: #e8eaed;
+                --secondary-text: #9aa0a6;
+                --border-color: #5f6368;
+                --primary-color: #8ab4f8;
+                --primary-hover: #aecbfa;
+                --button-text: #202124;
+                --secondary-btn-bg: #303134;
+                --secondary-btn-hover: #3c4043;
+                --secondary-btn-text: #8ab4f8;
+                --card-bg: #292a2d;
+            }
+        }
+
+        body {
+            width: 340px;
+            padding: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        * { box-sizing: border-box; }
+
+        h3 {
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .barcode-label { font-size: 12px; color: var(--secondary-text); }
+        .barcode-val { font-family: monospace; font-size: 14px; font-weight: bold; }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-row input {
+            margin-right: 12px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 4px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #import-btn {
+            background-color: var(--primary-color);
+            color: var(--button-text);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        #import-btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        #import-btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        #settings-btn {
+            background-color: var(--secondary-btn-bg);
+            color: var(--secondary-btn-text);
+            border: 1px solid var(--border-color);
+        }
+
+        #settings-btn:hover {
+            background-color: var(--secondary-btn-hover);
+        }
+
+        #status {
+            margin-top: 16px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: none;
+        }
+        
+        #status:not(:empty) { display: block; }
+
         .hidden { display: none; }
     </style>
 </head>
 <body>
     <h3>OFF to Grocy</h3>
     <div id="content">
-        <p>Erkannter Barcode: <span id="barcode-display">-</span></p>
+        <div class="card">
+            <span class="barcode-label">Barcode</span>
+            <span id="barcode-display" class="barcode-val">-</span>
+        </div>
         
-        <div style="margin-bottom: 10px;">
-            <label style="font-size: 13px; display: flex; align-items: center; cursor: pointer; margin-bottom: 5px;">
-                <input type="checkbox" id="chk-import-image" checked style="margin-right: 5px;">
-                Bild importieren
+        <div class="options-container">
+            <label class="checkbox-row">
+                <input type="checkbox" id="chk-import-image" checked>
+                <span>Bild importieren</span>
             </label>
-            <label style="font-size: 13px; display: flex; align-items: center; cursor: pointer;">
-                <input type="checkbox" id="chk-add-shopping-list" style="margin-right: 5px;">
-                Auf Einkaufsliste
+            <label class="checkbox-row">
+                <input type="checkbox" id="chk-add-shopping-list">
+                <span>Auf Einkaufsliste setzen</span>
             </label>
         </div>
 
-        <button id="import-btn" disabled>Importieren</button>
-        <button id="settings-btn">Einstellungen</button>
+        <button id="import-btn" disabled>Produkt importieren</button>
+        <button id="settings-btn">Einstellungen öffnen</button>
     </div>
-    <div id="status" class="status"></div>
+    <div id="status"></div>
     <script src="popup.js"></script>
 </body>
 </html>
