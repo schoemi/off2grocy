@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "OFF to Grocy",
+  "version": "1.0",
+  "description": "Import product data from Open Food Facts to Grocy",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.openfoodfacts.org/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Import to Grocy"
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  }
+}

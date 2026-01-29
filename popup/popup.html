@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>OFF to Grocy</title>
+    <style>
+        body { width: 300px; padding: 10px; font-family: sans-serif; }
+        button { width: 100%; margin-top: 10px; padding: 8px; cursor: pointer; }
+        .status { margin-top: 10px; font-size: 12px; color: #666; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h3>OFF to Grocy</h3>
+    <div id="content">
+        <p>Erkannter Barcode: <span id="barcode-display">-</span></p>
+        
+        <div style="margin-bottom: 10px;">
+            <label style="font-size: 13px; display: flex; align-items: center; cursor: pointer; margin-bottom: 5px;">
+                <input type="checkbox" id="chk-import-image" checked style="margin-right: 5px;">
+                Bild importieren
+            </label>
+            <label style="font-size: 13px; display: flex; align-items: center; cursor: pointer;">
+                <input type="checkbox" id="chk-add-shopping-list" style="margin-right: 5px;">
+                Auf Einkaufsliste
+            </label>
+        </div>
+
+        <button id="import-btn" disabled>Importieren</button>
+        <button id="settings-btn">Einstellungen</button>
+    </div>
+    <div id="status" class="status"></div>
+    <script src="popup.js"></script>
+</body>
+</html>

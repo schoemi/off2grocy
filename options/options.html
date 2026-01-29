@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>OFF to Grocy Settings</title>
+    <style>
+        body { padding: 20px; font-family: sans-serif; max-width: 600px; margin: 0 auto; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        button { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2>Einstellungen</h2>
+    
+    <label for="grocy-url">Grocy URL</label>
+    <input type="text" id="grocy-url" placeholder="https://grocy.example.com">
+    
+    <label for="grocy-key">API Key</label>
+    <input type="password" id="grocy-key" placeholder="YOUR_API_KEY">
+
+    <button id="test-connection-btn" style="background-color: #f0f0f0; color: #333; margin-top: 10px; margin-bottom: 20px;">1. Verbindung testen & Einheiten laden</button>
+
+    <label for="qu-weight">Einheit für Gewicht (g, kg)</label>
+    <select id="qu-weight" disabled></select>
+
+    <label for="qu-volume">Einheit für Volumen (ml, l)</label>
+    <select id="qu-volume" disabled></select>
+
+    <label for="qu-unit">Einheit für Stück / Packung</label>
+    <select id="qu-unit" disabled></select>
+
+    <label for="qu-fallback">Fallback Einheit (wenn unbekannt)</label>
+    <select id="qu-fallback" disabled></select>
+    
+    <label for="default-location">Standard Lagerplatz</label>
+    <select id="default-location" disabled>
+        <option value="">Bitte erst Verbindung testen...</option>
+    </select>
+    
+    <label for="preferred-language" style="margin-top: 10px; display: block;">Bevorzugte Sprache (OFF)</label>
+    <select id="preferred-language">
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="es">Español</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+        <option value="cs">Čeština</option>
+        <option value="da">Dansk</option>
+    </select>
+
+    <button id="save-btn">2. Speichern</button>
+    <div id="status" style="margin-top: 10px;"></div>
+
+    <hr style="margin-top: 30px; margin-bottom: 20px;">
+    
+    <h3>Logbuch</h3>
+    <textarea id="log-viewer" rows="10" readonly style="width: 100%; font-family: monospace; font-size: 12px; white-space: pre; border: 1px solid #ccc; padding: 5px;"></textarea>
+    <button id="refresh-logs-btn" style="background-color: #eee; color: #333; margin-right: 10px;">Aktualisieren</button>
+    <button id="clear-logs-btn" style="background-color: #eee; color: #333;">Löschen</button>
+
+    <script src="options.js"></script>
+</body>
+</html>
